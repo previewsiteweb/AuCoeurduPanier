@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <!-- SEO Meta -->
+    <title>Au Cœur du Panier | Épicerie fine & Restaurant</title>
+    <meta name="description" content="Au Cœur du Panier : épicerie fine, restaurant et paniers gourmands. Réservation en ligne, produits du terroir et ambiance chaleureuse au cœur de Paris.">
+    <meta name="keywords" content="épicerie fine, restaurant, panier gourmand, réservation, produits locaux, Paris">
+    <meta name="author" content="Au Cœur du Panier">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Au Cœur du Panier">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200">
+    <meta property="og:url" content="https://www.aucoeurdupanier.fr">
+    <meta property="og:description" content="Épicerie fine, restaurant et réservation en ligne.">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="https://github.com/previewsiteweb/resource/blob/main/Au%20Coeur%20du%20Panierlogo.png?raw=true">
+
+    <style>
+        /* RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2b4f3b;        /* vert profond */
+            --primary-light: #3f6b4f;
+            --accent: #c49a6c;          /* doré / cuir */
+            --light: #f8f5f1;
+            --dark: #1f2a24;
+            --gray: #6b6f6b;
+            --white: #ffffff;
+            --shadow: 0 20px 30px -10px rgba(0, 20, 10, 0.15);
+            --border-radius: 24px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.1, 0.15, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 18px rgba(43, 79, 59, 0.2);
+        }
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 25px rgba(43, 79, 59, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* HERO PARALLAX */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(20, 30, 20, 0.3), rgba(0,0,0,0.3)), 
+                        url('https://github.com/previewsiteweb/resource/blob/main/imageAu%20Coeur%20du%20Panier%20.png?raw=true');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+            animation: fadeInUp 1.2s ease;
+        }
+        .hero h1 {
+            font-size: 5rem;
+            line-height: 1.1;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        .hero .slogan {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+        .hero-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            font-size: 1.2rem;
+            margin: 40px 0;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            padding: 20px 30px;
+            border-radius: 60px;
+        }
+        .hero-info i {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+        .rating-badge {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        /* SECTION GÉNÉRIQUE */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        .section-light {
+            background: var(--white);
+        }
+        .section-cream {
+            background: var(--light);
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s;
+        }
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* MENU CARTE – STYLE ÉLÉGANT */
+        .menu-section {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .menu-category {
+            margin-bottom: 3rem;
+        }
+        .menu-category h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            border-left: 6px solid var(--accent);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px 40px;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        .menu-item:hover {
+            padding-left: 10px;
+            border-bottom-color: var(--accent);
+        }
+        .menu-item .name {
+            font-weight: 500;
+            font-size: 1.15rem;
+        }
+        .menu-item .price {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+        .menu-item .dots {
+            flex: 1;
+            border-bottom: 2px dotted #ccc;
+            margin: 0 15px;
+            height: 1em;
+        }
+        .kids-note {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--gray);
+        }
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        /* GALLERY CAROUSEL */
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .carousel-slide {
+            min-width: 100%;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.7);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+            color: var(--primary);
+            z-index: 10;
+        }
+        .carousel-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity:0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+        .lightbox.active {
+            opacity:1;
+            pointer-events: all;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+        }
+
+        /* FORMULAIRES */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-family: 'Montserrat';
+            transition: 0.2s;
+            background: var(--light);
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(43,79,59,0.2);
+        }
+        .honeypot {
+            display: none;
+        }
+        .form-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 30px 10px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .testimonial-card {
+            min-width: 350px;
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            scroll-snap-align: start;
+        }
+        .stars {
+            color: #f5b342;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .big-star {
+            font-size: 3rem;
+            color: #f5b342;
+        }
+
+        /* MAP */
+        .map-container {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 350px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: #ddd;
+            padding: 60px 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        .footer-col i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            margin-right: 20px;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: var(--accent);
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ANIMATIONS AU DÉFILEMENT */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity:0; transform: translateY(30px); }
+            100% { opacity:1; transform: translateY(0); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            h2 { font-size: 2.2rem; }
+            .hero h1 { font-size: 4rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .navbar { padding: 15px 25px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { 
+                display: none; 
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+            }
+            .nav-links.show { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 3rem; }
+            .hero-info { flex-direction: column; gap: 15px; }
+            .carousel-slide img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">Au Cœur du Panier</a>
+        <div class="nav-links" id="navLinks">
+            <a href="#hero">Accueil</a>
+            <a href="#about">À propos</a>
+            <a href="#services">Menus</a>
+            <a href="#gallery">Galerie</a>
+            <a href="#reservation">Réservation</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="rating-badge">
+                <i class="fas fa-star"></i> 4.8 (128 avis) · Épicerie fine & Restaurant
+            </div>
+            <h1>Au Cœur du Panier</h1>
+            <p class="slogan">L'authenticité au cœur du panier</p>
+            <div class="hero-info">
+                <span><i class="fas fa-map-pin"></i> 15 Rue des Petits Carreaux, 75002 Paris</span>
+                <span><i class="fas fa-phone-alt"></i> 01 42 36 84 57</span>
+                <span><i class="fas fa-clock"></i> Lun-Sam 9h-22h · Dim 10h-18h</span>
+            </div>
+            <a href="#reservation" class="btn">Réserver une table <i class="fas fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn-outline" style="margin-left: 15px;">Contactez-nous</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-light">
+        <div class="container reveal">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://github.com/previewsiteweb/resource/blob/main/imageAu%20Coeur%20du%20Panier%201.png?raw=true" alt="Notre établissement">
+                </div>
+                <div>
+                    <h2>Notre histoire</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 20px;">Depuis 1995, Au Cœur du Panier célèbre les produits du terroir français. Dans un cadre élégant et chaleureux, nous marions tradition et modernité.</p>
+                    <p>Notre équipe sélectionne avec soin les meilleurs producteurs locaux pour vous offrir des paniers gourmands, des plats faits maison et une expérience authentique. Que vous veniez pour un déjeuner rapide, un dîner raffiné ou emporter nos spécialités, vous serez toujours accueilli comme à la maison.</p>
+                    <div style="margin-top: 30px;"><i class="fas fa-check-circle" style="color: var(--accent);"></i> Produits Bio et locaux</div>
+                    <div><i class="fas fa-check-circle" style="color: var(--accent);"></i> Traiteur sur commande</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES / MENU – MISE À JOUR AVEC LA CARTE RÉELLE -->
+    <section id="services" class="section-cream">
+        <div class="container reveal">
+            <h2>Notre carte</h2>
+            <div class="menu-section">
+                <!-- Entrées -->
+                <div class="menu-category">
+                    <h3>Les Entrées</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item"><span class="name">Camembert au four, miel et noix</span><span class="dots"></span><span class="price">14€</span></div>
+                        <div class="menu-item"><span class="name">Velouté de butternut</span><span class="dots"></span><span class="price">10€</span></div>
+                        <div class="menu-item"><span class="name">Foie gras mi-cuit maison</span><span class="dots"></span><span class="price">25€</span></div>
+                        <div class="menu-item"><span class="name">1/2 Avocat, crevette fraîche, sauce cocktail</span><span class="dots"></span><span class="price">12€</span></div>
+                        <div class="menu-item"><span class="name">Frites de calamars (beignets)</span><span class="dots"></span><span class="price">14€</span></div>
+                        <div class="menu-item"><span class="name">Salade de saison, melon, jambon Serrano</span><span class="dots"></span><span class="price">20€</span></div>
+                    </div>
+                </div>
+                <!-- Plats principaux -->
+                <div class="menu-category">
+                    <h3>Les Plats</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item"><span class="name">Entrecôte 300g, purée de patates douces, petits légumes</span><span class="dots"></span><span class="price">25€</span></div>
+                        <div class="menu-item"><span class="name">Tartare de bœuf, salade verte</span><span class="dots"></span><span class="price">24€</span></div>
+                        <div class="menu-item"><span class="name">Pieds et Paquets (à la provençale)</span><span class="dots"></span><span class="price">22€</span></div>
+                        <div class="menu-item"><span class="name">Aïoli, dos de cabillaud, légumes au vin blanc</span><span class="dots"></span><span class="price">24€</span></div>
+                        <div class="menu-item"><span class="name">Loup entier 300g, beurre blanc, purée, légumes glacés</span><span class="dots"></span><span class="price">28€</span></div>
+                        <div class="menu-item"><span class="name">Bœuf Bourguignon, polenta crémeuse, petits légumes</span><span class="dots"></span><span class="price">23€</span></div>
+                        <div class="menu-item"><span class="name">Bavette à l'échalote, frites maison</span><span class="dots"></span><span class="price">25€</span></div>
+                        <div class="menu-item"><span class="name">Tournedos de bœuf, sauce poivre</span><span class="dots"></span><span class="price">26€</span></div>
+                    </div>
+                </div>
+                <!-- Menu Enfant -->
+                <div class="menu-category">
+                    <h3>Menu Enfant <span style="font-size: 1rem; font-weight: 400; color: var(--gray);">(jusqu'à 10 ans)</span></h3>
+                    <div class="menu-grid">
+                        <div class="menu-item"><span class="name">Filet de cabillaud, purée maison</span><span class="dots"></span><span class="price">13€</span></div>
+                        <div class="menu-item"><span class="name">Dessert surprise + sirop</span><span class="dots"></span><span class="price">inclus</span></div>
+                    </div>
+                    <p class="kids-note"><i class="fas fa-heart" style="color: var(--accent);"></i> Menu complet à 13€ (plat + dessert + boisson)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE CAROUSEL -->
+    <section id="gallery" class="section-light">
+        <div class="container reveal">
+            <h2>Galerie</h2>
+            <div class="carousel-container">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide"><img src="https://github.com/previewsiteweb/resource/blob/main/imageAu%20Coeur%20du%20Panier%202.png?raw=true" alt="Plat 1" class="gallery-img"></div>
+                    <div class="carousel-slide"><img src="https://github.com/previewsiteweb/resource/blob/main/imageAu%20Coeur%20du%20Panier%203.png?raw=true" alt="Plat 2" class="gallery-img"></div>
+                    <div class="carousel-slide"><img src="https://github.com/previewsiteweb/resource/blob/main/imageAu%20Coeur%20du%20Panier%204.png?raw=true" alt="Plat 3" class="gallery-img"></div>
+                    <div class="carousel-slide"><img src="https://github.com/previewsiteweb/resource/blob/main/imageAu%20Coeur%20du%20Panier%205.png?raw=true" alt="Plat 4" class="gallery-img"></div>
+                </div>
+                <button class="carousel-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-lightbox" id="closeLightbox">&times;</span>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <!-- RÉSERVATION -->
+    <section id="reservation" class="section-cream">
+        <div class="container reveal">
+            <h2>Réserver une table</h2>
+            <div class="form-grid">
+                <form id="reservationForm">
+                    <div class="form-group"><input type="text" name="name" placeholder="Nom complet" required></div>
+                    <div class="form-group"><input type="tel" name="phone" placeholder="Téléphone" required></div>
+                    <div class="form-group"><input type="email" name="email" placeholder="Email" required></div>
+                    <div class="form-group"><input type="date" name="date" required></div>
+                    <div class="form-group"><input type="time" name="time" required></div>
+                    <div class="form-group">
+                        <select name="service" required>
+                            <option value="">Choisissez une option</option>
+                            <option>Menu Dégustation</option>
+                            <option>Panier du Marché</option>
+                            <option>Coffret Découverte</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><input type="number" name="guests" placeholder="Nombre de personnes" min="1" max="20" required></div>
+                    <div class="honeypot"><input type="text" name="honeypot" tabindex="-1" autocomplete="off"></div>
+                    <button type="submit" class="btn">Envoyer la réservation</button>
+                    <div id="reservationMessage" class="form-message"></div>
+                </form>
+                <div style="background: #eee; border-radius: 30px; padding: 30px; display: flex; flex-direction: column; justify-content: center;">
+                    <i class="fas fa-concierge-bell" style="font-size: 3rem; color: var(--primary);"></i>
+                    <h3 style="margin: 20px 0 10px;">Ouverture</h3>
+                    <p>Lundi - Samedi : 9h00 – 22h00<br>Dimanche : 10h00 – 18h00</p>
+                    <p>📞 01 42 36 84 57</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT + MAP -->
+    <section id="contact" class="section-light">
+        <div class="container reveal">
+            <h2>Contact</h2>
+            <div class="form-grid">
+                <form id="contactForm">
+                    <div class="form-group"><input type="text" name="name" placeholder="Nom" required></div>
+                    <div class="form-group"><input type="email" name="email" placeholder="Email" required></div>
+                    <div class="form-group"><input type="tel" name="phone" placeholder="Téléphone"></div>
+                    <div class="form-group"><textarea name="message" rows="4" placeholder="Votre message" required></textarea></div>
+                    <div class="honeypot"><input type="text" name="honeypot" tabindex="-1" autocomplete="off"></div>
+                    <button type="submit" class="btn">Envoyer</button>
+                    <div id="contactMessage" class="form-message"></div>
+                </form>
+                <div>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.470484607835!2d2.3451233156753627!3d48.86553977928775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e1f1f1f1f1f%3A0x1f1f1f1f1f1f1f1f!2sRue%20des%20Petits%20Carreaux%2C%2075002%20Paris!5e0!3m2!1sfr!2sfr!4v1611111111111!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <div style="margin-top: 20px;"><i class="fas fa-map-pin"></i> 15 Rue des Petits Carreaux, 75002 Paris</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVIS / TÉMOIGNAGES -->
+    <section id="testimonials" class="section-cream">
+        <div class="container reveal">
+            <h2>Ils nous ont aimés</h2>
+            <div class="rating-summary">
+                <span class="big-star">★</span>
+                <span style="font-size: 2.5rem; font-weight: 600;">4.8</span>
+                <span>(128 avis vérifiés)</span>
+            </div>
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Un endroit charmant, les produits sont excellents et le personnel attentionné. Le panier du marché est un régal."</p>
+                    <h4>— Sophie M.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"J'ai réservé pour un dîner en amoureux, cadre magnifique, cuisine raffinée. Je recommande le menu dégustation."</p>
+                    <h4>— Thomas L.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★☆</div>
+                    <p>"Très bonne adresse, produit frais. Dommage que le service soit un peu lent le dimanche, mais la qualité est là."</p>
+                    <h4>— Elena R.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Le meilleur endroit pour acheter des produits de qualité. Et leur restaurant est tout simplement parfait."</p>
+                    <h4>— Jean-Pierre D.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Au Cœur du Panier</h4>
+                    <p><i class="fas fa-map-pin"></i> 15 Rue des Petits Carreaux, 75002 Paris</p>
+                    <p><i class="fas fa-phone"></i> 01 42 36 84 57</p>
+                    <p><i class="fas fa-envelope"></i> contact@aucoeurdupanier.fr</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Horaires</h4>
+                    <p>Lun-Sam: 9h–22h<br>Dim: 10h–18h</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/aucoeurdupanier.officiel/"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 Au Cœur du Panier. Tous droits réservés. Site élégant & haut de gamme.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // Mobile menu
+            const toggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('show');
+                });
+            }
+
+            // Carousel
+            const track = document.getElementById('carouselTrack');
+            const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dotsContainer = document.getElementById('carouselDots');
+            let currentIndex = 0;
+            const slideCount = slides.length;
+
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+            }
+
+            function createDots() {
+                for (let i = 0; i < slideCount; i++) {
+                    const dot = document.createElement('span');
+                    dot.classList.add('dot');
+                    dot.addEventListener('click', () => {
+                        currentIndex = i;
+                        updateCarousel();
+                    });
+                    dotsContainer.appendChild(dot);
+                }
+                updateCarousel();
+            }
+            if (track) {
+                createDots();
+                prevBtn.addEventListener('click', () => {
+                    currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+                    updateCarousel();
+                });
+                nextBtn.addEventListener('click', () => {
+                    currentIndex = (currentIndex + 1) % slideCount;
+                    updateCarousel();
+                });
+            }
+
+            // Lightbox
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const closeLightbox = document.getElementById('closeLightbox');
+            const galleryImgs = document.querySelectorAll('.gallery-img');
+            galleryImgs.forEach(img => {
+                img.addEventListener('click', () => {
+                    lightbox.classList.add('active');
+                    lightboxImg.src = img.src;
+                });
+            });
+            closeLightbox.addEventListener('click', () => lightbox.classList.remove('active'));
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) lightbox.classList.remove('active');
+            });
+
+            // Scroll reveal
+            const reveals = document.querySelectorAll('.reveal');
+            function checkReveal() {
+                for (let el of reveals) {
+                    const windowHeight = window.innerHeight;
+                    const revealTop = el.getBoundingClientRect().top;
+                    const revealPoint = 150;
+                    if (revealTop < windowHeight - revealPoint) {
+                        el.classList.add('active');
+                    }
+                }
+            }
+            window.addEventListener('scroll', checkReveal);
+            checkReveal();
+
+            // Form simulation (anti-spam & validation)
+            function handleFormSubmit(formId, messageId, successMsg) {
+                const form = document.getElementById(formId);
+                if (!form) return;
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const honeypot = form.querySelector('input[name="honeypot"]');
+                    if (honeypot && honeypot.value !== '') {
+                        // silence
+                        return;
+                    }
+                    // simple validation
+                    const required = form.querySelectorAll('[required]');
+                    let valid = true;
+                    required.forEach(field => {
+                        if (!field.value.trim()) valid = false;
+                    });
+                    const msgDiv = document.getElementById(messageId);
+                    if (!valid) {
+                        msgDiv.textContent = 'Veuillez remplir tous les champs obligatoires.';
+                        msgDiv.className = 'form-message error';
+                        return;
+                    }
+                    // simulate success
+                    msgDiv.textContent = successMsg;
+                    msgDiv.className = 'form-message success';
+                    form.reset();
+
+                    // Ici on pourrait appeler EmailJS ou un backend réel
+                });
+            }
+            handleFormSubmit('reservationForm', 'reservationMessage', '✅ Réservation envoyée (simulation) – nous vous répondrons sous 24h.');
+            handleFormSubmit('contactForm', 'contactMessage', '✅ Message envoyé (simulation) – merci de nous avoir contactés.');
+
+            // Parallax effect smooth (background fixed already in CSS)
+
+            // Nav background on scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    nav.style.background = 'rgba(255,255,255,0.98)';
+                    nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
+                } else {
+                    nav.style.background = 'rgba(255,255,255,0.9)';
+                    nav.style.boxShadow = 'none';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
